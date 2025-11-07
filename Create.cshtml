@@ -1,0 +1,81 @@
+@model CarInsurance.Models.Insuree
+
+@{
+    ViewBag.Title = "Create";
+}
+
+<h2>Create New Insuree</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>Insuree</h4>
+        <hr />
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.FirstName, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">@Html.EditorFor(model => model.FirstName) @Html.ValidationMessageFor(model => model.FirstName)</div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.LastName, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">@Html.EditorFor(model => model.LastName) @Html.ValidationMessageFor(model => model.LastName)</div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.EmailAddress, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">@Html.EditorFor(model => model.EmailAddress) @Html.ValidationMessageFor(model => model.EmailAddress)</div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.DateOfBirth, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">@Html.EditorFor(model => model.DateOfBirth) @Html.ValidationMessageFor(model => model.DateOfBirth)</div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CarYear, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">@Html.EditorFor(model => model.CarYear) @Html.ValidationMessageFor(model => model.CarYear)</div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CarMake, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">@Html.EditorFor(model => model.CarMake) @Html.ValidationMessageFor(model => model.CarMake)</div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CarModel, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">@Html.EditorFor(model => model.CarModel) @Html.ValidationMessageFor(model => model.CarModel)</div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.SpeedingTickets, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">@Html.EditorFor(model => model.SpeedingTickets) @Html.ValidationMessageFor(model => model.SpeedingTickets)</div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.DUI, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">@Html.CheckBoxFor(model => model.DUI) @Html.ValidationMessageFor(model => model.DUI)</div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CoverageType, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">@Html.CheckBoxFor(model => model.CoverageType) @Html.ValidationMessageFor(model => model.CoverageType)</div>
+        </div>
+
+        @Html.HiddenFor(model => model.Quote)
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
